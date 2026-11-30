@@ -1,0 +1,8 @@
+{
+  "name": "Your Book Tracker",
+  "description": "Personal reading log, bookshelf, reviews, wishlist, and TBR tracker with curated literary themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

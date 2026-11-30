@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Book Tracker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+:root{
+  --bg:#1a1108;--pan:#2a1f0e;--card:#332510;--card2:#3d2c14;
+  --gld:#c9993a;--gldi:#e8c06a;--gldd:#8b6a25;
+  --crm:#f5e8c8;--crmd:#c8b080;--txt:#f0ddb0;--txtd:#a08050;
+  --gnd:#1a3d2b;--gn:#2d6b45;--gnl:#4a9e6a;
+  --brd:#5a3e1a;--brdd:#3a2810;--red:#c04040;--blu:#4070c0;
+  --nav-bg:linear-gradient(to right,var(--pan),#1e1505,var(--pan));
+  --body-grad:radial-gradient(ellipse at 10% 20%,rgba(80,40,10,.4) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(50,30,5,.3) 0%,transparent 50%);
+  --modal-ov:rgba(10,5,0,.87);
+  --shelf-bg:linear-gradient(to bottom,#2a1a08,#1e1205);
+  --shelf-rail:linear-gradient(to bottom,#6b4010,#4a2c08);
+  --row-hov:rgba(90,60,20,.3);
+  --quote-bg:rgba(0,0,0,.2)
+}
+[data-theme="midnight"]{
+  --bg:#0b111e;--pan:#131d33;--card:#18243f;--card2:#1f2e50;
+  --gld:#6ba4e8;--gldi:#9ec6f5;--gldd:#3d6fa8;
+  --crm:#e8f0fc;--crmd:#a8bedc;--txt:#dce6f5;--txtd:#7a93b8;
+  --gnd:#15364a;--gn:#225a7a;--gnl:#3c8ab8;
+  --brd:#2a3e66;--brdd:#1c2b47;--red:#d04a58;--blu:#5b9df5;
+  --nav-bg:linear-gradient(to right,var(--pan),#0e1626,var(--pan));
+  --body-grad:radial-gradient(ellipse at 10% 20%,rgba(30,65,120,.35) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(20,40,80,.3) 0%,transparent 50%);
+  --modal-ov:rgba(5,9,18,.88);
+  --shelf-bg:linear-gradient(to bottom,#131e36,#0c1324);
+  --shelf-rail:linear-gradient(to bottom,#2d4878,#1c2e4f);
+  --row-hov:rgba(50,80,130,.28);
+  --quote-bg:rgba(0,0,0,.25)
+}
+[data-theme="botanical"]{
+  --bg:#0c1a13;--pan:#14291f;--card:#1a3427;--card2:#214131;
+  --gld:#7ec48e;--gldi:#aee0b9;--gldd:#488256;
+  --crm:#e6f5ea;--crmd:#a8cbb2;--txt:#d8ede0;--txtd:#769e84;
+  --gnd:#18422b;--gn:#286b46;--gnl:#469e6d;
+  --brd:#2b523e;--brdd:#1c382a;--red:#c94c4c;--blu:#4b8bc2;
+  --nav-bg:linear-gradient(to right,var(--pan),#0f2018,var(--pan));
+  --body-grad:radial-gradient(ellipse at 10% 20%,rgba(35,90,55,.35) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(20,55,35,.3) 0%,transparent 50%);
+  --modal-ov:rgba(6,14,10,.88);
+  --shelf-bg:linear-gradient(to bottom,#152b20,#0d1c15);
+  --shelf-rail:linear-gradient(to bottom,#335e46,#203d2d);
+  --row-hov:rgba(45,90,62,.28);
+  --quote-bg:rgba(0,0,0,.25)
+}
+[data-theme="velvet"]{
+  --bg:#190b14;--pan:#291221;--card:#34172b;--card2:#411d36;
+  --gld:#df8ea8;--gldi:#f5b8cc;--gldd:#9e566e;
+  --crm:#fae8ef;--crmd:#d4a8b8;--txt:#f2dce4;--txtd:#a67688;
+  --gnd:#293d2b;--gn:#3e6342;--gnl:#5e9163;
+  --brd:#572647;--brdd:#3b1830;--red:#d94857;--blu:#6587d4;
+  --nav-bg:linear-gradient(to right,var(--pan),#1e0d18,var(--pan));
+  --body-grad:radial-gradient(ellipse at 10% 20%,rgba(105,30,75,.35) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(65,18,48,.3) 0%,transparent 50%);
+  --modal-ov:rgba(14,5,11,.88);
+  --shelf-bg:linear-gradient(to bottom,#2b1323,#1c0b17);
+  --shelf-rail:linear-gradient(to bottom,#692f56,#451d38);
+  --row-hov:rgba(95,38,76,.28);
+  --quote-bg:rgba(0,0,0,.25)
+}
+[data-theme="parchment"]{
+  --bg:#f4ede0;--pan:#eae0cc;--card:#fbf7ef;--card2:#f0e6d2;
+  --gld:#9a6b1f;--gldi:#754d10;--gldd:#b88b3d;
+  --crm:#261b0d;--crmd:#4a3720;--txt:#2b1f10;--txtd:#786143;
+  --gnd:#d5eadb;--gn:#2e6f46;--gnl:#3d8f5c;
+  --brd:#d4c3a3;--brdd:#e3d6be;--red:#b83232;--blu:#2b62b0;
+  --nav-bg:linear-gradient(to right,var(--pan),#e2d5bc,var(--pan));
+  --body-grad:radial-gradient(ellipse at 10% 20%,rgba(195,165,110,.25) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(170,140,85,.18) 0%,transparent 50%);
+  --modal-ov:rgba(38,27,13,.65);
+  --shelf-bg:linear-gradient(to bottom,#e7d8bc,#dcc8a3);
+  --shelf-rail:linear-gradient(to bottom,#b89660,#947442);
+  --row-hov:rgba(180,150,95,.18);
+  --quote-bg:rgba(120,90,40,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--txt);min-height:100vh;background-image:var(--body-grad);transition:background-color .25s,color .25s}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gldd);border-radius:3px}
+.nav{background:var(--nav-bg);border-bottom:1px solid var(--gldd);padding:0 16px;display:flex;align-items:center;gap:2px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.nav-brand{font-family:'Playfair Display',serif;font-size:17px;color:var(--gldi);font-style:italic;padding:12px 14px 12px 0;border-right:1px solid var(--brd);margin-right:6px;white-space:nowrap}
+.nb{background:none;border:none;color:var(--crmd);font-family:'Lora',serif;font-size:12px;padding:13px 11px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s}
+.nb:hover{color:var(--gldi)}.nb.active{color:var(--gldi);border-bottom-color:var(--gld)}
+.main{padding:18px;max-width:1400px;margin:0 auto}.page{display:none}.page.active{display:block}
+.stitle{font-family:'Playfair Display',serif;font-size:26px;color:var(--gldi);font-style:italic;margin-bottom:18px;text-shadow:0 2px 8px rgba(200,150,40,.2)}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:16px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin-bottom:18px}
+.sc{background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:13px;text-align:center}
+.sl{font-size:10px;color:var(--txtd);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sv{font-family:'Playfair Display',serif;font-size:22px;color:var(--gldi);font-weight:600}
+.ss{font-size:10px;color:var(--gldd);margin-top:2px}
+.btn{font-family:'Lora',serif;font-size:12px;padding:7px 14px;border-radius:6px;border:1px solid var(--gldd);background:none;color:var(--gldi);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--gldd);color:var(--bg)}
+.btnp{background:var(--gnd);border-color:var(--gn);color:var(--crm)}.btnp:hover{background:var(--gn);color:#fff}
+.btnd{border-color:var(--red);color:var(--red)}.btnd:hover{background:var(--red);color:#fff}
+.btns{font-size:11px;padding:5px 9px}
+.fg{display:flex;flex-direction:column;gap:4px;flex:1;min-width:110px}
+.fg label{font-size:10px;color:var(--txtd);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:12px;padding:7px 9px;border-radius:6px;outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gldd)}
+.fg select option{background:var(--pan)}.fg textarea{resize:vertical;min-height:65px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:var(--pan);color:var(--gldd);text-transform:uppercase;font-size:10px;letter-spacing:.5px;padding:9px 11px;text-align:left;border-bottom:1px solid var(--brd);white-space:nowrap;font-weight:500}
+tbody tr{border-bottom:1px solid var(--brdd);transition:background .15s}
+tbody tr:hover{background:var(--row-hov)}
+tbody td{padding:9px 11px;vertical-align:middle}
+.cth{width:30px;height:44px;border-radius:3px;object-fit:cover;border:1px solid var(--brd)}
+.cph{width:30px;height:44px;border-radius:3px;background:var(--pan);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:14px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.bf{background:rgba(45,107,69,.22);color:var(--gnl);border:1px solid rgba(74,158,106,.45)}
+.bs{background:rgba(43,98,176,.22);color:var(--blu);border:1px solid rgba(75,139,194,.45)}
+.bn{background:rgba(184,50,50,.2);color:var(--red);border:1px solid rgba(201,76,76,.45)}
+.bt{background:rgba(120,80,180,.2);color:var(--gldi);border:1px solid rgba(130,90,190,.45)}
+.bd{background:rgba(184,139,61,.22);color:var(--gld);border:1px solid rgba(184,139,61,.45)}
+.stars{color:var(--gld);font-size:13px;letter-spacing:1px}.spice{font-size:13px}
+.mo{display:none;position:fixed;inset:0;background:var(--modal-ov);z-index:200;overflow-y:auto;padding:20px;align-items:flex-start;justify-content:center}
+.mo.open{display:flex}
+.mbox{background:var(--pan);border:1px solid var(--gldd);border-radius:12px;padding:22px;width:100%;max-width:680px;margin:auto}
+.mtitle{font-family:'Playfair Display',serif;font-size:19px;color:var(--gldi);margin-bottom:18px;font-style:italic}
+.mfooter{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--brd)}
+.shelf{background:var(--shelf-bg);border:1px solid var(--brd);border-radius:10px;padding:14px 14px 0;min-height:110px}
+.shelf::after{content:'';display:block;height:8px;background:var(--shelf-rail);border-radius:0 0 4px 4px;margin:8px -14px 0}
+.sbooks{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;min-height:75px;padding-bottom:6px}
+.bspine{width:20px;border-radius:3px 0 0 3px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s;position:relative;writing-mode:vertical-rl;font-size:8px;color:rgba(255,255,255,.85);overflow:hidden;text-overflow:ellipsis;padding:3px 1px;font-family:'Lora',serif;border:1px solid rgba(0,0,0,.3)}
+.bspine:hover{transform:translateY(-6px)}
+.bspine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px 0 0 3px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:11px}
+.gb{cursor:pointer;transition:transform .2s}.gb:hover{transform:translateY(-3px)}
+.gc{width:100%;aspect-ratio:2/3;border-radius:6px;border:1px solid var(--brd);background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
+.gc img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.gt{font-size:10px;color:var(--crmd);margin-top:4px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ga{font-size:9px;color:var(--txtd);text-align:center}
+.fr{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.fr select,.fr input{background:var(--card);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:11px;padding:6px 9px;border-radius:6px;outline:none}
+.fr select option{background:var(--pan)}
+.cbw{display:flex;align-items:flex-end;gap:5px;height:75px}
+.cbi{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.cb{width:100%;border-radius:3px 3px 0 0;min-height:2px}
+.cbl{font-size:9px;color:var(--txtd)}
+.qb{font-style:italic;color:var(--crmd);font-size:12px;padding:9px 14px;border-left:3px solid var(--gldd);background:var(--quote-bg);border-radius:0 6px 6px 0;margin:6px 0}
+.empty{text-align:center;padding:36px 18px;color:var(--txtd);font-style:italic}
+.ei{font-size:36px;margin-bottom:9px}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--pan);border:1px solid var(--gn);color:var(--crm);padding:9px 16px;border-radius:8px;font-size:12px;z-index:999;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+.rc{display:flex;gap:18px;background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:18px;margin-bottom:14px}
+.rcov{width:85px;min-width:85px;height:125px;border-radius:6px;border:1px solid var(--brd);background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.rcov img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.formrow{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:11px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.theme-opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:9px 10px;border-radius:8px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-family:'Lora',serif;font-size:11px;cursor:pointer;text-align:left;transition:all .2s}
+.theme-opt:hover{border-color:var(--gld)}
+.theme-opt.active{border-color:var(--gldi);box-shadow:0 0 0 1px var(--gldi);background:var(--card2)}
+.theme-swatches{display:flex;gap:4px;width:100%}
+.theme-swatch{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+@media(max-width:600px){.formrow{flex-direction:column}.gg{grid-template-columns:repeat(auto-fill,minmax(85px,1fr))}.nb{font-size:10px;padding:11px 7px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">&#10022; Your Book Tracker</div>
+  <button class="nb active" onclick="showPage('dashboard')">Dashboard</button>
+  <button class="nb" onclick="showPage('tracker')">Book Tracker</button>
+  <button class="nb" onclick="showPage('review')">Reviews &amp; Gallery</button>
+  <button class="nb" onclick="showPage('wishlist')">Wishlist</button>
+  <button class="nb" onclick="showPage('tbr')">To Be Read</button>
+  <button class="nb" onclick="showPage('settings')">Settings</button>
+</nav>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <h1 class="stitle" style="margin:0">Dashboard</h1>
+    <select id="dash-year" onchange="renderDash()" style="background:var(--card);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:12px;padding:6px 10px;border-radius:6px;outline:none"></select>
+  </div>
+  <div class="sg" id="dash-stats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div class="card">
+      <div class="sl" style="margin-bottom:9px">Book Rating</div>
+      <div id="dash-rbars" class="cbw"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:3px"><span style="font-size:9px;color:var(--txtd)">1&#9733;</span><span style="font-size:9px;color:var(--txtd)">5&#9733;</span></div>
+    </div>
+    <div class="card">
+      <div class="sl" style="margin-bottom:9px">Reading Status</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="position:relative;width:75px;height:75px;flex-shrink:0">
+          <canvas id="dash-donut" width="75" height="75"></canvas>
+          <div id="dash-donut-n" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gldi);font-weight:600;pointer-events:none">0</div>
+        </div>
+        <div id="dash-sleg" style="font-size:11px;line-height:2"></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div class="card">
+      <div class="sl" style="margin-bottom:9px">Books per Month</div>
+      <div id="dash-mbars" class="cbw" style="height:65px"></div>
+      <div id="dash-mlabels" style="display:flex;gap:5px;margin-top:3px"></div>
+    </div>
+    <div class="card">
+      <div class="sl" style="margin-bottom:7px">Book Finder</div>
+      <select id="book-finder-sel" onchange="showBF()" style="width:100%;background:var(--bg);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:11px;padding:6px 9px;border-radius:6px;outline:none;margin-bottom:7px"><option value="">&#8212; Choose a book &#8212;</option></select>
+      <div id="bf-info" style="font-size:11px"></div>
+    </div>
+  </div>
+  <div style="margin-bottom:14px">
+    <div class="sl" style="margin-bottom:9px">Your Bookshelf</div>
+    <div class="shelf"><div class="sbooks" id="dash-shelf"></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div class="card">
+      <div class="sl" style="margin-bottom:9px">Last Finished</div>
+      <div id="dash-lf" style="font-size:12px"></div>
+    </div>
+    <div class="card">
+      <div class="sl" style="margin-bottom:9px">Random Quote</div>
+      <div id="dash-quote" class="qb" style="font-size:11px">Add favorite quotes to see them here.</div>
+      <div id="dash-quote-bk" style="font-size:10px;color:var(--txtd);margin-top:5px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="sl" style="margin-bottom:9px">Favorite Books</div>
+    <div id="dash-favs" class="gg" style="grid-template-columns:repeat(auto-fill,minmax(85px,1fr))"></div>
+  </div>
+</div>
+
+<!-- TRACKER -->
+<div id="page-tracker" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <h1 class="stitle" style="margin:0">Book Tracker</h1>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn btnp" onclick="openAddBook()">+ Add Book</button>
+      <button class="btn btns" onclick="exportData()">Export JSON</button>
+      <label class="btn btns" style="cursor:pointer">Import JSON<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+    </div>
+  </div>
+  <div class="fr">
+    <input type="text" id="tr-search" placeholder="Search title or author..." oninput="renderTracker()" style="flex:1;min-width:140px;background:var(--card);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:11px;padding:6px 9px;border-radius:6px;outline:none">
+    <select id="tr-fstatus" onchange="renderTracker()"><option value="">All Status</option></select>
+    <select id="tr-fgenre" onchange="renderTracker()"><option value="">All Genre</option></select>
+    <select id="tr-fformat" onchange="renderTracker()"><option value="">All Format</option></select>
+    <select id="tr-fyear" onchange="renderTracker()"><option value="">All Years</option></select>
+    <select id="tr-sort" onchange="renderTracker()">
+      <option value="added">Date Added</option><option value="title">Title</option>
+      <option value="author">Author</option><option value="rating">Rating</option>
+      <option value="start">Start Date</option><option value="finish">Finish Date</option>
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tw">
+      <table><thead><tr>
+        <th>#</th><th>Cover</th><th>Title</th><th>Author</th><th>Genre</th><th>Format</th>
+        <th>Status</th><th>Rating</th><th>Spice</th><th>Start</th><th>Finish</th>
+        <th>Pages</th><th>Cost</th><th>Fav</th><th>Actions</th>
+      </tr></thead><tbody id="tr-body"></tbody></table>
+    </div>
+  </div>
+  <div id="tr-count" style="margin-top:9px;font-size:11px;color:var(--txtd)"></div>
+</div>
+
+<!-- REVIEW -->
+<div id="page-review" class="page">
+  <h1 class="stitle">Reviews &amp; Gallery</h1>
+  <div style="display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn active" id="rv-gbtn" onclick="setRV('gallery')">Gallery View</button>
+    <button class="btn" id="rv-lbtn" onclick="setRV('list')">List View</button>
+  </div>
+  <div class="fr">
+    <input type="text" id="rv-search" placeholder="Search..." oninput="renderReview()" style="flex:1;min-width:120px;background:var(--card);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:11px;padding:6px 9px;border-radius:6px;outline:none">
+    <select id="rv-genre" onchange="renderReview()"><option value="">All Genre</option></select>
+    <select id="rv-status" onchange="renderReview()"><option value="">All Status</option></select>
+    <select id="rv-format" onchange="renderReview()"><option value="">All Format</option></select>
+    <select id="rv-rating" onchange="renderReview()"><option value="">All Ratings</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+    <select id="rv-author" onchange="renderReview()"><option value="">All Authors</option></select>
+    <select id="rv-year" onchange="renderReview()"><option value="">All Years</option></select>
+    <select id="rv-dnf" onchange="renderReview()"><option value="">All</option><option value="no">Not DNF</option><option value="yes">DNF</option></select>
+  </div>
+  <div id="rv-content"></div>
+</div>
+
+<!-- WISHLIST -->
+<div id="page-wishlist" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <h1 class="stitle" style="margin:0">Wishlist</h1>
+    <button class="btn btnp" onclick="openAddWish()">+ Add to Wishlist</button>
+  </div>
+  <div class="sg" id="wish-stats" style="grid-template-columns:repeat(3,1fr)"></div>
+  <div class="fr">
+    <select id="wf-pri" onchange="renderWish()"><option value="">All Priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+    <select id="wf-fmt" onchange="renderWish()"><option value="">All Format</option></select>
+    <select id="wf-gnr" onchange="renderWish()"><option value="">All Genre</option></select>
+  </div>
+  <div id="wish-gal"></div>
+</div>
+
+<!-- TBR -->
+<div id="page-tbr" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <h1 class="stitle" style="margin:0">To Be Read</h1>
+    <button class="btn btnp" onclick="openAddTBR()">+ Add TBR</button>
+  </div>
+  <div class="sg" id="tbr-stats" style="grid-template-columns:repeat(3,1fr)"></div>
+  <div class="fr">
+    <select id="tb-gnr" onchange="renderTBR()"><option value="">All Genre</option></select>
+    <select id="tb-fmt" onchange="renderTBR()"><option value="">All Format</option></select>
+  </div>
+  <div id="tbr-gal"></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="page-settings" class="page">
+  <h1 class="stitle">Settings</h1>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:960px">
+    <div class="card">
+      <div style="font-size:13px;color:var(--gldi);margin-bottom:11px;font-weight:500">Theme</div>
+      <div id="set-themes" class="theme-grid"></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gldi);margin-bottom:11px;font-weight:500">Genres</div>
+      <div id="set-genres" style="margin-bottom:9px"></div>
+      <div style="display:flex;gap:7px"><input type="text" id="new-genre" placeholder="New genre..." style="flex:1;background:var(--bg);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:12px;padding:6px 9px;border-radius:6px;outline:none"><button class="btn btns" onclick="addTag('genre')">Add</button></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gldi);margin-bottom:11px;font-weight:500">Formats</div>
+      <div id="set-formats" style="margin-bottom:9px"></div>
+      <div style="display:flex;gap:7px"><input type="text" id="new-format" placeholder="New format..." style="flex:1;background:var(--bg);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:12px;padding:6px 9px;border-radius:6px;outline:none"><button class="btn btns" onclick="addTag('format')">Add</button></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gldi);margin-bottom:11px;font-weight:500">Statuses</div>
+      <div id="set-statuses" style="margin-bottom:9px"></div>
+      <div style="display:flex;gap:7px"><input type="text" id="new-status" placeholder="New status..." style="flex:1;background:var(--bg);border:1px solid var(--brd);color:var(--txt);font-family:'Lora',serif;font-size:12px;padding:6px 9px;border-radius:6px;outline:none"><button class="btn btns" onclick="addTag('status')">Add</button></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gldi);margin-bottom:11px;font-weight:500">Data Management</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <button class="btn" onclick="exportData()">Export All Data (JSON)</button>
+        <label class="btn" style="cursor:pointer;text-align:center">Import &amp; Merge (JSON)<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+        <button class="btn btnd" onclick="clearAll()">Clear ALL Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- BOOK MODAL -->
+<div id="mo-book" class="mo">
+  <div class="mbox">
+    <div class="mtitle" id="mo-book-title">Add Book</div>
+    <div class="formrow">
+      <div class="fg" style="flex:2;min-width:180px"><label>Title *</label><input type="text" id="f-title" placeholder="Book title"></div>
+      <div class="fg" style="flex:1;min-width:130px"><label>Author</label><input type="text" id="f-author" placeholder="Author name"></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Genre</label><select id="f-genre"></select></div>
+      <div class="fg"><label>Format</label><select id="f-format"></select></div>
+      <div class="fg"><label>Status</label><select id="f-status"></select></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Star Rating</label><select id="f-rating"><option value="0">No rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="fg"><label>Spice (0-5)</label><select id="f-spice"><option value="0">None</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="fg"><label>DNF?</label><select id="f-dnf"><option value="no">No</option><option value="yes">Yes (DNF)</option></select></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Start Date</label><input type="date" id="f-start"></div>
+      <div class="fg"><label>Finish Date</label><input type="date" id="f-finish"></div>
+      <div class="fg"><label>Pages</label><input type="number" id="f-pages" placeholder="0" min="0"></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Cost ($)</label><input type="number" id="f-cost" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="fg"><label>Audio Hours</label><input type="number" id="f-audio" placeholder="0" step="0.1" min="0"></div>
+      <div class="fg"><label>Favorite?</label><select id="f-fav"><option value="no">No</option><option value="yes">Yes &#11088;</option></select></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Series Name</label><input type="text" id="f-series" placeholder="Series (optional)"></div>
+      <div class="fg"><label>Series #</label><input type="number" id="f-seriesn" placeholder="#"></div>
+    </div>
+    <div class="formrow"><div class="fg" style="flex:1"><label>Cover URL (optional)</label><input type="url" id="f-cover" placeholder="https://..."></div></div>
+    <div class="formrow"><div class="fg" style="flex:1"><label>Summary</label><textarea id="f-summary" placeholder="Brief summary..."></textarea></div></div>
+    <div class="formrow">
+      <div class="fg" style="flex:1"><label>Favorite Quote</label><textarea id="f-quote" placeholder="A memorable quote..." style="min-height:55px"></textarea></div>
+      <div class="fg" style="flex:1"><label>Favorite Moment</label><textarea id="f-moment" placeholder="Favorite scene..." style="min-height:55px"></textarea></div>
+    </div>
+    <div class="mfooter">
+      <button class="btn" onclick="closeMo('mo-book')">Cancel</button>
+      <button class="btn btnp" onclick="saveBook()">Save Book</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div id="mo-wish" class="mo">
+  <div class="mbox">
+    <div class="mtitle">Add to Wishlist</div>
+    <div class="formrow">
+      <div class="fg" style="flex:2"><label>Title *</label><input type="text" id="wm-title"></div>
+      <div class="fg" style="flex:1"><label>Author</label><input type="text" id="wm-author"></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Genre</label><select id="wm-genre"></select></div>
+      <div class="fg"><label>Format</label><select id="wm-format"></select></div>
+      <div class="fg"><label>Priority</label><select id="wm-pri"><option>High</option><option>Medium</option><option>Low</option></select></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Price ($)</label><input type="number" id="wm-price" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="fg"><label>Release Date</label><input type="date" id="wm-release"></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Purchase Link</label><input type="url" id="wm-link" placeholder="https://..."></div>
+      <div class="fg"><label>Cover URL</label><input type="url" id="wm-cover" placeholder="https://..."></div>
+    </div>
+    <div class="mfooter">
+      <button class="btn" onclick="closeMo('mo-wish')">Cancel</button>
+      <button class="btn btnp" onclick="saveWish()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- TBR MODAL -->
+<div id="mo-tbr" class="mo">
+  <div class="mbox">
+    <div class="mtitle">Add to TBR</div>
+    <div class="formrow">
+      <div class="fg" style="flex:2"><label>Title *</label><input type="text" id="tm-title"></div>
+      <div class="fg" style="flex:1"><label>Author</label><input type="text" id="tm-author"></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Genre</label><select id="tm-genre"></select></div>
+      <div class="fg"><label>Format</label><select id="tm-format"></select></div>
+    </div>
+    <div class="formrow">
+      <div class="fg"><label>Price ($)</label><input type="number" id="tm-price" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="fg"><label>Cover URL</label><input type="url" id="tm-cover" placeholder="https://..."></div>
+    </div>
+    <div class="mfooter">
+      <button class="btn" onclick="closeMo('mo-tbr')">Cancel</button>
+      <button class="btn btnp" onclick="saveTBR()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Saved!</div>
+
+<script>
+var SKEY='booktracker_v3';
+var THEMES=[
+  {id:'library',name:'Dark Library',swatches:['#1a1108','#332510','#c9993a']},
+  {id:'midnight',name:'Midnight Study',swatches:['#0b111e','#18243f','#6ba4e8']},
+  {id:'botanical',name:'Botanical Room',swatches:['#0c1a13','#1a3427','#7ec48e']},
+  {id:'velvet',name:'Velvet Salon',swatches:['#190b14','#34172b','#df8ea8']},
+  {id:'parchment',name:'Warm Parchment',swatches:['#f4ede0','#fbf7ef','#9a6b1f']}
+];
+var DB={books:[],wishlist:[],tbr:[],settings:{theme:'library',genres:['Romance','Fantasy','Mystery','Thriller','Science Fiction','Non-Fiction','Historical Fiction','Contemporary','Horror','Biography','Self-Help','Young Adult'],formats:['Physical Book','Ebook','Kindle','Audiobook'],statuses:['Finished','Started','Not Finished','DNF']}};
+var editId=null,rvMode='gallery';
+
+function cssVar(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function applyTheme(themeId,skipSave){
+  var valid=THEMES.some(function(t){return t.id===themeId;});
+  var t=valid?themeId:'library';
+  DB.settings.theme=t;
+  if(t==='library'){document.documentElement.removeAttribute('data-theme');}
+  else{document.documentElement.setAttribute('data-theme',t);}
+  if(!skipSave)save();
+  if(g('set-themes'))renderThemes();
+  if(g('page-dashboard')&&g('page-dashboard').classList.contains('active'))renderDash();
+}
+function setTheme(themeId){
+  applyTheme(themeId,false);
+  var found=THEMES.find(function(x){return x.id===themeId;});
+  toast('Theme: '+(found?found.name:themeId));
+}
+function renderThemes(){
+  var cur=DB.settings.theme||'library';
+  ih('set-themes',THEMES.map(function(t){
+    return '<button type="button" class="theme-opt'+(t.id===cur?' active':'')+'" onclick="setTheme(\''+t.id+'\')">'+
+      '<span class="theme-swatches">'+t.swatches.map(function(c){return '<span class="theme-swatch" style="background:'+c+'"></span>';}).join('')+'</span>'+
+      '<span>'+esc(t.name)+'</span>'+
+    '</button>';
+  }).join(''));
+}
+
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(DB));}catch(e){alert('Could not save: '+e.message);}}
+function load(){
+  try{
+    var d=localStorage.getItem(SKEY);
+    if(!d)return;
+    var p=JSON.parse(d);
+    if(Array.isArray(p.books))DB.books=p.books;
+    if(Array.isArray(p.wishlist))DB.wishlist=p.wishlist;
+    if(Array.isArray(p.tbr))DB.tbr=p.tbr;
+    if(p.settings){
+      if(typeof p.settings.theme==='string')DB.settings.theme=p.settings.theme;
+      if(Array.isArray(p.settings.genres))DB.settings.genres=p.settings.genres;
+      if(Array.isArray(p.settings.formats))DB.settings.formats=p.settings.formats;
+      if(Array.isArray(p.settings.statuses))DB.settings.statuses=p.settings.statuses;
+    }
+  }catch(e){console.warn('Load error',e);}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2);}
+function g(id){return document.getElementById(id);}
+function v(id){var e=g(id);return e?e.value:'';}
+function sv(id,val){var e=g(id);if(e)e.value=(val===undefined||val===null)?'':val;}
+function ih(id,h){var e=g(id);if(e)e.innerHTML=h;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function stars(n){n=parseInt(n)||0;if(!n)return '';return '<span class="stars">'+'\u2605'.repeat(Math.min(n,5))+'<span style="opacity:.3">'+'\u2605'.repeat(5-Math.min(n,5))+'</span></span>';}
+function spice(n){n=parseInt(n)||0;if(!n)return '';var s='';for(var i=0;i<Math.min(n,5);i++)s+='\uD83C\uDF36';return '<span class="spice">'+s+'</span>';}
+function badge(s){var m={'Finished':'bf','Started':'bs','Not Finished':'bn','DNF':'bd'};return '<span class="badge '+(m[s]||'bt')+'">'+(s||'')+'</span>';}
+function fmtD(d){if(!d)return '\u2014';var p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0].slice(2):d;}
+function yr(d){return d?d.split('-')[0]:null;}
+function topV(arr,f){var c={};arr.forEach(function(b){if(b[f])c[b[f]]=(c[b[f]]||0)+1;});var e=Object.entries(c).sort(function(a,b){return b[1]-a[1];});return e.length?e[0][0]:'\u2014';}
+function toast(msg){var t=g('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
+function closeMo(id){var e=g(id);if(e)e.classList.remove('open');}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active');});
+  var pg=g('page-'+id);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nb').forEach(function(b){if((b.getAttribute('onclick')||'').indexOf("'"+id+"'")!==-1)b.classList.add('active');});
+  if(id==='dashboard')renderDash();
+  if(id==='tracker')renderTracker();
+  if(id==='review')renderReview();
+  if(id==='wishlist')renderWish();
+  if(id==='tbr')renderTBR();
+  if(id==='settings')renderSettings();
+}
+
+function popSel(id,opts,ph){
+  var e=g(id);if(!e)return;
+  var cur=e.value;
+  e.innerHTML=(ph!==null?'<option value="">'+esc(ph||'All')+'</option>':'')+opts.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>';}).join('');
+  try{e.value=cur;}catch(ex){}
+}
+function popSelects(){
+  var G=DB.settings.genres,F=DB.settings.formats,S=DB.settings.statuses;
+  popSel('f-genre',G,null);popSel('f-format',F,null);popSel('f-status',S,null);
+  popSel('wm-genre',G,null);popSel('wm-format',F,null);
+  popSel('tm-genre',G,null);popSel('tm-format',F,null);
+  popSel('tr-fstatus',S,'All Status');popSel('tr-fgenre',G,'All Genre');popSel('tr-fformat',F,'All Format');
+  popSel('rv-genre',G,'All Genre');popSel('rv-status',S,'All Status');popSel('rv-format',F,'All Format');
+  popSel('wf-fmt',F,'All Format');popSel('wf-gnr',G,'All Genre');
+  popSel('tb-gnr',G,'All Genre');popSel('tb-fmt',F,'All Format');
+  var years=[];
+  DB.books.forEach(function(b){var y=yr(b.finishDate)||yr(b.startDate);if(y&&years.indexOf(y)===-1)years.push(y);});
+  years.sort().reverse();
+  popSel('tr-fyear',years,'All Years');popSel('rv-year',years,'All Years');
+  var dy=g('dash-year');if(dy){var cur=dy.value;dy.innerHTML='<option value="all">All Years</option>'+years.map(function(y){return '<option>'+y+'</option>';}).join('');try{dy.value=cur;}catch(ex){}}
+  var auths=[];
+  DB.books.forEach(function(b){if(b.author&&auths.indexOf(b.author)===-1)auths.push(b.author);});
+  auths.sort();popSel('rv-author',auths,'All Authors');
+  var bf=g('book-finder-sel');if(bf){var cur=bf.value;bf.innerHTML='<option value="">\u2014 Choose a book \u2014</option>'+DB.books.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.title||'')+'</option>';}).join('');try{bf.value=cur;}catch(ex){}}
+}
+
+function sc(label,val,sub){return '<div class="sc"><div class="sl">'+label+'</div><div class="sv" style="font-size:'+(String(val).length>8?'13':'22')+'px">'+esc(String(val))+'</div>'+(sub?'<div class="ss">'+esc(String(sub))+'</div>':'')+'</div>';}
+
+function renderDash(){
+  popSelects();
+  var year=v('dash-year')||'all';
+  var books=year==='all'?DB.books:DB.books.filter(function(b){return yr(b.finishDate||b.startDate)===year;});
+  var finished=books.filter(function(b){return b.status==='Finished';});
+  var started=books.filter(function(b){return b.status==='Started';});
+  var totalCost=DB.books.reduce(function(a,b){return a+(parseFloat(b.cost)||0);},0);
+  var totalPg=books.reduce(function(a,b){return a+(parseInt(b.pages)||0);},0);
+  var totalHrs=books.reduce(function(a,b){return a+(parseFloat(b.audioHours)||0);},0);
+  var ratedF=finished.filter(function(b){return b.rating>0;});
+  var avgR=ratedF.length?(ratedF.reduce(function(a,b){return a+b.rating;},0)/ratedF.length).toFixed(1):'\u2014';
+  ih('dash-stats',sc('Book Cost','$'+totalCost.toFixed(2),'all time')+sc('Finished',finished.length,started.length+' started')+sc('Pages Read',totalPg.toLocaleString(),'')+sc('Hrs Listened',totalHrs.toFixed(1),'')+sc('Avg Rating',avgR,'')+sc('Top Genre',topV(books,'genre'),'')+sc('Top Format',topV(books,'format'),'')+sc('Top Author',topV(books,'author'),''));
+  // Rating bars
+  var rc=[1,2,3,4,5].map(function(i){return books.filter(function(b){return parseInt(b.rating)===i;}).length;});
+  var maxR=Math.max.apply(null,rc.concat([1]));
+  ih('dash-rbars',rc.map(function(c){return '<div class="cbi"><div class="cb" style="height:'+Math.round((c/maxR)*65)+'px;background:'+(c===Math.max.apply(null,rc)?'var(--gldi)':'var(--gldd)')+'"></div><span class="cbl">'+c+'</span></div>';}).join(''));
+  // Donut
+  var sm={};books.forEach(function(b){if(b.status)sm[b.status]=(sm[b.status]||0)+1;});
+  var scolors={'Finished':cssVar('--gn')||'#2d6b45','Started':cssVar('--blu')||'#185fa5','Not Finished':cssVar('--red')||'#993c1d','DNF':cssVar('--gldd')||'#854f0b'};
+  var dn=g('dash-donut-n');if(dn)dn.textContent=books.length;
+  ih('dash-sleg',Object.entries(sm).map(function(e){return '<div><span style="color:'+(scolors[e[0]]||'#888')+'">&#9679;</span> '+esc(e[0])+': '+e[1]+'</div>';}).join(''));
+  setTimeout(function(){drawDonut(sm,scolors);},30);
+  // Monthly bars
+  var months=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  var mc=months.map(function(_,mi){return books.filter(function(b){if(!b.finishDate)return false;var p=b.finishDate.split('-');return parseInt(p[1])-1===mi&&(year==='all'||p[0]===year);}).length;});
+  var maxM=Math.max.apply(null,mc.concat([1]));
+  ih('dash-mbars',mc.map(function(c){return '<div class="cbi"><div class="cb" style="height:'+Math.round((c/maxM)*55)+'px;background:'+(c===Math.max.apply(null,mc)?'var(--gnl)':'var(--gn)')+'"></div><span class="cbl">'+(c||'')+'</span></div>';}).join(''));
+  ih('dash-mlabels',months.map(function(m){return '<div style="flex:1;text-align:center;font-size:9px;color:var(--txtd)">'+m+'</div>';}).join(''));
+  // Shelf
+  var clrs=['#8b4513','#556b2f','#4a235a','#1a3a5c','#5c2a1a','#2a5c3a','#5c4a1a','#3a1a5c','#1a4a3a','#5c1a3a'];
+  ih('dash-shelf',DB.books.length?DB.books.map(function(b,i){var h=62+(i*7)%30;return '<div class="bspine" title="'+esc(b.title)+'" style="background:'+clrs[i%clrs.length]+';height:'+h+'px" onclick="goBook(\''+esc(b.id)+'\')">'+( b.coverUrl?'<img src="'+esc(b.coverUrl)+'" onerror="this.style.display=\'none\'">':esc((b.title||'').slice(0,10)))+'</div>';}).join(''):'<div style="color:var(--txtd);font-style:italic;font-size:12px;padding:10px">No books yet \u2014 add some!</div>');
+  // Last finished
+  var lf=DB.books.filter(function(b){return b.finishDate;}).sort(function(a,b){return b.finishDate.localeCompare(a.finishDate);}).slice(0,3);
+  ih('dash-lf',lf.length?lf.map(function(b){return '<div style="display:flex;gap:9px;align-items:center;margin-bottom:7px">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" style="width:26px;height:38px;object-fit:cover;border-radius:3px;border:1px solid var(--brd)" onerror="this.style.display=\'none\'">':'<span style="font-size:16px">&#128218;</span>')+'<div><div style="font-size:12px;color:var(--crm)">'+esc(b.title)+'</div><div style="font-size:10px;color:var(--txtd)">'+esc(b.author||'')+' \u00b7 '+fmtD(b.finishDate)+'</div></div></div>';}).join(''):'<div style="color:var(--txtd);font-style:italic;font-size:12px">No finished books yet.</div>');
+  // Quote
+  var qs=DB.books.filter(function(b){return b.quote;});
+  if(qs.length){var r=qs[Math.floor(Math.random()*qs.length)];var dq=g('dash-quote');if(dq)dq.textContent='\u201c'+r.quote+'\u201d';var dqb=g('dash-quote-bk');if(dqb)dqb.textContent='\u2014 '+r.title;}
+  // Favorites
+  var favs=DB.books.filter(function(b){return b.fav==='yes';});
+  ih('dash-favs',favs.length?favs.map(function(b){return '<div class="gb" onclick="goBook(\''+esc(b.id)+'\')"><div class="gc">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" onerror="this.innerHTML=\'&#128218;\'">'+'':'&#128218;')+'</div><div class="gt">'+esc(b.title)+'</div><div class="ga">'+esc(b.author||'')+'</div></div>';}).join(''):'<div style="color:var(--txtd);font-style:italic;font-size:12px;grid-column:1/-1">Mark books as favorite to see them here.</div>');
+}
+function drawDonut(sm,colors){
+  var canvas=g('dash-donut');if(!canvas)return;
+  var ctx=canvas.getContext('2d');if(!ctx)return;
+  canvas.width=75;canvas.height=75;ctx.clearRect(0,0,75,75);
+  var data=Object.entries(sm);
+  var total=data.reduce(function(a,e){return a+e[1];},0);
+  if(!total)return;
+  var angle=-Math.PI/2;
+  data.forEach(function(e){var slice=(e[1]/total)*2*Math.PI;ctx.beginPath();ctx.moveTo(37.5,37.5);ctx.arc(37.5,37.5,34,angle,angle+slice);ctx.closePath();ctx.fillStyle=colors[e[0]]||'#666';ctx.fill();angle+=slice;});
+  ctx.beginPath();ctx.arc(37.5,37.5,20,0,2*Math.PI);ctx.fillStyle=cssVar('--bg')||'#1a1108';ctx.fill();
+}
+function goBook(id){
+  showPage('tracker');
+  setTimeout(function(){var row=document.querySelector('[data-id="'+id+'"]');if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.style.background='var(--row-hov)';setTimeout(function(){row.style.background='';},1500);}},120);
+}
+function showBF(){
+  var id=v('book-finder-sel');
+  var b=DB.books.find(function(x){return x.id===id;});
+  var e=g('bf-info');if(!e)return;
+  if(!b){e.innerHTML='';return;}
+  e.innerHTML='<div style="display:flex;gap:9px;align-items:flex-start;margin-top:3px">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" style="width:38px;height:55px;object-fit:cover;border-radius:4px;border:1px solid var(--brd)" onerror="this.style.display=\'none\'">':'')+
+  '<div><div style="font-size:12px;color:var(--crm);font-weight:500">'+esc(b.title)+'</div>'+
+  '<div style="font-size:10px;color:var(--txtd)">'+esc(b.author||'')+' \u00b7 '+esc(b.genre||'')+'</div>'+
+  '<div style="margin-top:3px">'+badge(b.status)+' '+stars(b.rating)+'</div>'+
+  (b.series?'<div style="font-size:10px;color:var(--gldd);margin-top:2px">Series: '+esc(b.series)+(b.seriesNum?' #'+b.seriesNum:'')+'</div>':'')+'</div></div>';
+}
+
+function renderTracker(){
+  popSelects();
+  var books=DB.books.slice();
+  var search=(v('tr-search')||'').toLowerCase();
+  var fs=v('tr-fstatus'),fg=v('tr-fgenre'),ff=v('tr-fformat'),fy=v('tr-fyear'),sort=v('tr-sort')||'added';
+  if(search)books=books.filter(function(b){return (b.title+' '+(b.author||'')).toLowerCase().indexOf(search)!==-1;});
+  if(fs)books=books.filter(function(b){return b.status===fs;});
+  if(fg)books=books.filter(function(b){return b.genre===fg;});
+  if(ff)books=books.filter(function(b){return b.format===ff;});
+  if(fy)books=books.filter(function(b){return yr(b.finishDate||b.startDate)===fy;});
+  books.sort(function(a,b){
+    if(sort==='title')return (a.title||'').localeCompare(b.title||'');
+    if(sort==='author')return (a.author||'').localeCompare(b.author||'');
+    if(sort==='rating')return (b.rating||0)-(a.rating||0);
+    if(sort==='start')return (b.startDate||'').localeCompare(a.startDate||'');
+    if(sort==='finish')return (b.finishDate||'').localeCompare(a.finishDate||'');
+    return (b.dateAdded||'').localeCompare(a.dateAdded||'');
+  });
+  ih('tr-body',books.length?books.map(function(b,i){
+    return '<tr data-id="'+esc(b.id)+'">'+
+    '<td style="color:var(--txtd)">'+(i+1)+'</td>'+
+    '<td>'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" class="cth" onerror="this.outerHTML=\'<div class=cph>&#128218;</div>\'">':'<div class="cph">&#128218;</div>')+'</td>'+
+    '<td><div style="color:var(--crm);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(b.title)+'</div>'+(b.series?'<div style="font-size:9px;color:var(--gldd)">'+esc(b.series)+(b.seriesNum?' #'+b.seriesNum:'')+'</div>':'')+'</td>'+
+    '<td style="white-space:nowrap">'+esc(b.author||'\u2014')+'</td>'+
+    '<td>'+esc(b.genre||'\u2014')+'</td>'+
+    '<td style="white-space:nowrap">'+esc(b.format||'\u2014')+'</td>'+
+    '<td>'+badge(b.status||'')+'</td>'+
+    '<td style="white-space:nowrap">'+stars(b.rating)+'</td>'+
+    '<td>'+spice(b.spice)+'</td>'+
+    '<td style="font-size:11px;white-space:nowrap">'+fmtD(b.startDate)+'</td>'+
+    '<td style="font-size:11px;white-space:nowrap">'+fmtD(b.finishDate)+'</td>'+
+    '<td style="font-size:11px">'+(b.pages||'\u2014')+'</td>'+
+    '<td style="font-size:11px">'+(b.cost?'$'+parseFloat(b.cost).toFixed(2):'\u2014')+'</td>'+
+    '<td>'+(b.fav==='yes'?'&#11088;':'')+'</td>'+
+    '<td><div style="display:flex;gap:4px"><button class="btn btns" onclick="editBook(\''+esc(b.id)+'\')">Edit</button><button class="btn btns btnd" onclick="delBook(\''+esc(b.id)+'\')">&#10005;</button></div></td>'+
+    '</tr>';
+  }).join(''):'<tr><td colspan="15" class="empty"><div class="ei">&#128218;</div>No books found. Add your first book!</td></tr>');
+  var tc=g('tr-count');if(tc)tc.textContent='Showing '+books.length+' of '+DB.books.length+' books';
+}
+
+function openAddBook(){
+  editId=null;var t=g('mo-book-title');if(t)t.textContent='Add Book';
+  ['f-title','f-author','f-series','f-seriesn','f-pages','f-cost','f-cover','f-summary','f-quote','f-moment','f-audio'].forEach(function(id){sv(id,'');});
+  sv('f-rating','0');sv('f-spice','0');sv('f-dnf','no');sv('f-fav','no');sv('f-start','');sv('f-finish','');
+  popSelects();var e=g('mo-book');if(e)e.classList.add('open');
+}
+function editBook(id){
+  var b=DB.books.find(function(x){return x.id===id;});if(!b)return;
+  editId=id;var t=g('mo-book-title');if(t)t.textContent='Edit Book';
+  popSelects();
+  sv('f-title',b.title);sv('f-author',b.author);sv('f-genre',b.genre);sv('f-format',b.format);
+  sv('f-status',b.status);sv('f-rating',b.rating||0);sv('f-spice',b.spice||0);
+  sv('f-dnf',b.dnf||'no');sv('f-fav',b.fav||'no');sv('f-start',b.startDate||'');sv('f-finish',b.finishDate||'');
+  sv('f-pages',b.pages||'');sv('f-cost',b.cost||'');sv('f-series',b.series||'');
+  sv('f-seriesn',b.seriesNum||'');sv('f-audio',b.audioHours||'');sv('f-cover',b.coverUrl||'');
+  sv('f-summary',b.summary||'');sv('f-quote',b.quote||'');sv('f-moment',b.moment||'');
+  var e=g('mo-book');if(e)e.classList.add('open');
+}
+function saveBook(){
+  var title=v('f-title').trim();if(!title){alert('Title is required!');return;}
+  var book={id:editId||uid(),title:title,author:v('f-author').trim(),genre:v('f-genre'),format:v('f-format'),status:v('f-status'),rating:parseInt(v('f-rating'))||0,spice:parseInt(v('f-spice'))||0,dnf:v('f-dnf'),fav:v('f-fav'),startDate:v('f-start'),finishDate:v('f-finish'),pages:parseInt(v('f-pages'))||0,cost:parseFloat(v('f-cost'))||0,series:v('f-series').trim(),seriesNum:v('f-seriesn'),audioHours:parseFloat(v('f-audio'))||0,coverUrl:v('f-cover').trim(),summary:v('f-summary').trim(),quote:v('f-quote').trim(),moment:v('f-moment').trim(),dateAdded:new Date().toISOString()};
+  if(editId){var idx=DB.books.findIndex(function(b){return b.id===editId;});if(idx>=0){book.dateAdded=DB.books[idx].dateAdded;DB.books[idx]=book;}else DB.books.push(book);}
+  else DB.books.push(book);
+  save();closeMo('mo-book');renderTracker();toast(editId?'Book updated!':'Book added!');
+}
+function delBook(id){
+  if(!confirm('Delete this book?'))return;
+  DB.books=DB.books.filter(function(b){return b.id!==id;});
+  save();renderTracker();toast('Book deleted.');
+}
+
+function setRV(mode){rvMode=mode;var gb=g('rv-gbtn'),lb=g('rv-lbtn');if(gb)gb.className=mode==='gallery'?'btn active':'btn';if(lb)lb.className=mode==='list'?'btn active':'btn';renderReview();}
+function renderReview(){
+  popSelects();
+  var books=DB.books.slice();
+  var s=(v('rv-search')||'').toLowerCase(),fg=v('rv-genre'),fs=v('rv-status'),ff=v('rv-format'),fr=v('rv-rating'),fa=v('rv-author'),fy=v('rv-year'),fd=v('rv-dnf');
+  if(s)books=books.filter(function(b){return(b.title+' '+(b.author||'')).toLowerCase().indexOf(s)!==-1;});
+  if(fg)books=books.filter(function(b){return b.genre===fg;});
+  if(fs)books=books.filter(function(b){return b.status===fs;});
+  if(ff)books=books.filter(function(b){return b.format===ff;});
+  if(fr)books=books.filter(function(b){return parseInt(b.rating)===parseInt(fr);});
+  if(fa)books=books.filter(function(b){return b.author===fa;});
+  if(fy)books=books.filter(function(b){return yr(b.finishDate||b.startDate)===fy;});
+  if(fd==='yes')books=books.filter(function(b){return b.dnf==='yes';});
+  if(fd==='no')books=books.filter(function(b){return b.dnf!=='yes';});
+  if(!books.length){ih('rv-content','<div class="empty"><div class="ei">&#128218;</div>No books match your filters.</div>');return;}
+  if(rvMode==='gallery'){
+    ih('rv-content','<div class="gg">'+books.map(function(b){return '<div class="gb"><div class="gc">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" onerror="this.innerHTML=\'&#128218;\'">'+'':'&#128218;')+'</div><div class="gt">'+esc(b.title)+'</div><div class="ga">'+esc(b.author||'')+'</div><div style="text-align:center;margin-top:2px">'+stars(b.rating)+'</div><div style="text-align:center">'+badge(b.status||'')+'</div></div>';}).join('')+'</div>');
+  }else{
+    ih('rv-content',books.map(function(b){return '<div class="rc"><div class="rcov">'+(b.coverUrl?'<img src="'+esc(b.coverUrl)+'" onerror="this.innerHTML=\'&#128218;\'">'+'':'&#128218;')+'</div><div style="flex:1;min-width:0"><div style="font-family:\'Playfair Display\',serif;font-size:15px;color:var(--crm);margin-bottom:2px">'+esc(b.title)+'</div><div style="font-size:11px;color:var(--txtd);margin-bottom:5px">'+esc(b.author||'')+' \u00b7 '+esc(b.genre||'')+' \u00b7 '+esc(b.format||'')+'</div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:5px">'+badge(b.status||'')+' '+stars(b.rating)+' '+spice(b.spice)+(b.fav==='yes'?' <span style="color:var(--gld)">&#11088;</span>':'')+(b.dnf==='yes'?' <span class="badge bd">DNF</span>':'')+'</div>'+(b.series?'<div style="font-size:10px;color:var(--gldd);margin-bottom:3px">Series: '+esc(b.series)+(b.seriesNum?' #'+b.seriesNum:'')+'</div>':'')+'<div style="font-size:10px;color:var(--txtd);margin-bottom:5px">'+(b.startDate?'Start: '+fmtD(b.startDate):'')+(b.finishDate?' \u00b7 Finish: '+fmtD(b.finishDate):'')+(b.pages?' \u00b7 '+b.pages+' pages':'')+(b.audioHours?' \u00b7 '+b.audioHours+'h audio':'')+'</div>'+(b.summary?'<div style="font-size:11px;color:var(--crmd);margin-bottom:5px">'+esc(b.summary)+'</div>':'')+(b.quote?'<div class="qb">\u201c'+esc(b.quote)+'\u201d</div>':'')+(b.moment?'<div style="font-size:11px;color:var(--txtd);margin-top:3px">\u2728 '+esc(b.moment)+'</div>':'')+'<div style="margin-top:7px"><button class="btn btns" onclick="editBook(\''+esc(b.id)+'\')">Edit</button></div></div></div>';}).join(''));
+  }
+}
+
+function openAddWish(){popSelects();['wm-title','wm-author','wm-price','wm-release','wm-link','wm-cover'].forEach(function(id){sv(id,'');});var e=g('mo-wish');if(e)e.classList.add('open');}
+function saveWish(){
+  var title=v('wm-title').trim();if(!title){alert('Title required!');return;}
+  DB.wishlist.push({id:uid(),title:title,author:v('wm-author').trim(),genre:v('wm-genre'),format:v('wm-format'),priority:v('wm-pri'),price:parseFloat(v('wm-price'))||0,release:v('wm-release'),link:v('wm-link').trim(),coverUrl:v('wm-cover').trim(),dateAdded:new Date().toISOString()});
+  save();closeMo('mo-wish');renderWish();toast('Added to wishlist!');
+}
+function delWish(id){
+  if(!confirm('Remove?'))return;
+  DB.wishlist=DB.wishlist.filter(function(w){return w.id!==id;});
+  save();renderWish();toast('Removed.');
+}
+function renderWish(){
+  popSelects();
+  var items=DB.wishlist.slice();
+  var fp=v('wf-pri'),ff=v('wf-fmt'),fg=v('wf-gnr');
+  if(fp)items=items.filter(function(w){return w.priority===fp;});
+  if(ff)items=items.filter(function(w){return w.format===ff;});
+  if(fg)items=items.filter(function(w){return w.genre===fg;});
+  var tc=DB.wishlist.reduce(function(a,w){return a+(parseFloat(w.price)||0);},0);
+  ih('wish-stats',sc('Items',DB.wishlist.length,'')+sc('Total Cost','$'+tc.toFixed(2),'')+sc('High Priority',DB.wishlist.filter(function(w){return w.priority==='High';}).length,''));
+  var pc={High:'var(--red)',Medium:'var(--gld)',Low:'var(--gnl)'};
+  ih('wish-gal',items.length?'<div class="gg">'+items.map(function(w){return '<div class="gb"><div class="gc" style="position:relative">'+(w.coverUrl?'<img src="'+esc(w.coverUrl)+'" onerror="this.innerHTML=\'&#128218;\'">'+'':'&#128218;')+'<div style="position:absolute;top:4px;right:4px;background:'+(pc[w.priority]||'#888')+';border-radius:3px;padding:1px 5px;font-size:9px;color:#fff">'+esc(w.priority)+'</div></div><div class="gt">'+esc(w.title)+'</div><div class="ga">'+esc(w.author||'')+'</div><div style="text-align:center;font-size:10px;color:var(--gldd)">'+(w.price?'$'+w.price.toFixed(2):'')+'</div><div style="display:flex;gap:4px;justify-content:center;margin-top:4px;flex-wrap:wrap">'+(w.link?'<a href="'+esc(w.link)+'" target="_blank" style="font-size:10px;color:var(--blu)">Buy</a>':'')+'<button class="btn btns btnd" onclick="delWish(\''+esc(w.id)+'\')" style="font-size:10px;padding:2px 6px">&#10005;</button></div></div>';}).join('')+'</div>':'<div class="empty"><div class="ei">&#128722;</div>Your wishlist is empty.</div>');
+}
+
+function openAddTBR(){popSelects();['tm-title','tm-author','tm-price','tm-cover'].forEach(function(id){sv(id,'');});var e=g('mo-tbr');if(e)e.classList.add('open');}
+function saveTBR(){
+  var title=v('tm-title').trim();if(!title){alert('Title required!');return;}
+  DB.tbr.push({id:uid(),title:title,author:v('tm-author').trim(),genre:v('tm-genre'),format:v('tm-format'),price:parseFloat(v('tm-price'))||0,coverUrl:v('tm-cover').trim(),dateAdded:new Date().toISOString()});
+  save();closeMo('mo-tbr');renderTBR();toast('Added to TBR!');
+}
+function delTBR(id){
+  if(!confirm('Remove?'))return;
+  DB.tbr=DB.tbr.filter(function(t){return t.id!==id;});
+  save();renderTBR();toast('Removed.');
+}
+function moveTBR(id){
+  var t=DB.tbr.find(function(x){return x.id===id;});if(!t)return;
+  DB.books.push({id:uid(),title:t.title,author:t.author,genre:t.genre,format:t.format,status:'Started',rating:0,spice:0,dnf:'no',fav:'no',startDate:new Date().toISOString().split('T')[0],finishDate:'',pages:0,cost:t.price||0,series:'',seriesNum:'',audioHours:0,coverUrl:t.coverUrl,summary:'',quote:'',moment:'',dateAdded:new Date().toISOString()});
+  DB.tbr=DB.tbr.filter(function(x){return x.id!==id;});
+  save();renderTBR();toast('"'+t.title+'" moved to tracker!');
+}
+function renderTBR(){
+  popSelects();
+  var items=DB.tbr.slice();
+  var fg=v('tb-gnr'),ff=v('tb-fmt');
+  if(fg)items=items.filter(function(t){return t.genre===fg;});
+  if(ff)items=items.filter(function(t){return t.format===ff;});
+  var tc=DB.tbr.reduce(function(a,t){return a+(parseFloat(t.price)||0);},0);
+  var ug=[];DB.tbr.forEach(function(t){if(t.genre&&ug.indexOf(t.genre)===-1)ug.push(t.genre);});
+  ih('tbr-stats',sc('TBR Books',DB.tbr.length,'')+sc('Total Value','$'+tc.toFixed(2),'')+sc('Genres',ug.length,''));
+  ih('tbr-gal',items.length?'<div class="gg">'+items.map(function(t){return '<div class="gb"><div class="gc">'+(t.coverUrl?'<img src="'+esc(t.coverUrl)+'" onerror="this.innerHTML=\'&#128218;\'">'+'':'&#128218;')+'</div><div class="gt">'+esc(t.title)+'</div><div class="ga">'+esc(t.author||'')+'</div><div style="text-align:center;font-size:9px;color:var(--txtd)">'+esc(t.genre||'')+'</div><div style="display:flex;gap:4px;justify-content:center;margin-top:5px;flex-wrap:wrap"><button class="btn btns btnp" onclick="moveTBR(\''+esc(t.id)+'\')" style="font-size:9px;padding:3px 7px">Start Reading</button><button class="btn btns btnd" onclick="delTBR(\''+esc(t.id)+'\')" style="font-size:9px;padding:2px 6px">&#10005;</button></div></div>';}).join('')+'</div>':'<div class="empty"><div class="ei">&#128214;</div>Your TBR list is empty.</div>');
+}
+
+function renderSettings(){
+  renderThemes();
+  renderTags('set-genres',DB.settings.genres,'genre');
+  renderTags('set-formats',DB.settings.formats,'format');
+  renderTags('set-statuses',DB.settings.statuses,'status');
+}
+function renderTags(cid,arr,type){
+  ih(cid,arr.map(function(val,i){return '<span style="display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--brd);border-radius:10px;padding:3px 9px;margin:3px;font-size:11px">'+esc(val)+' <button onclick="removeTag(\''+type+'\','+i+')" style="background:none;border:none;color:var(--txtd);cursor:pointer;font-size:13px;line-height:1;padding:0">&#215;</button></span>';}).join(''));
+}
+function addTag(type){
+  var map={genre:'new-genre',format:'new-format',status:'new-status'};
+  var val=v(map[type]).trim();if(!val)return;
+  var arr=type==='genre'?DB.settings.genres:type==='format'?DB.settings.formats:DB.settings.statuses;
+  if(arr.indexOf(val)!==-1){toast('Already exists!');return;}
+  arr.push(val);sv(map[type],'');save();renderSettings();
+}
+function removeTag(type,idx){
+  var arr=type==='genre'?DB.settings.genres:type==='format'?DB.settings.formats:DB.settings.statuses;
+  arr.splice(idx,1);save();renderSettings();
+}
+
+function exportData(){
+  try{
+    var str=JSON.stringify(DB,null,2);
+    var blob=new Blob([str],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='booktracker_'+new Date().toISOString().split('T')[0]+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    toast('Exported!');
+  }catch(e){alert('Export failed: '+e.message);}
+}
+function importData(ev){
+  var file=ev.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var p=JSON.parse(e.target.result);
+      var bc=(p.books||[]).length;
+      if(!confirm('Import '+bc+' books? Will MERGE with existing data (no duplicates).'))return;
+      var eids={};DB.books.forEach(function(b){eids[b.id]=1;});
+      (p.books||[]).forEach(function(b){if(!eids[b.id])DB.books.push(b);});
+      var ewids={};DB.wishlist.forEach(function(w){ewids[w.id]=1;});
+      (p.wishlist||[]).forEach(function(w){if(!ewids[w.id])DB.wishlist.push(w);});
+      var etids={};DB.tbr.forEach(function(t){etids[t.id]=1;});
+      (p.tbr||[]).forEach(function(t){if(!etids[t.id])DB.tbr.push(t);});
+      if(p.settings){
+        if(typeof p.settings.theme==='string')applyTheme(p.settings.theme,true);
+        (p.settings.genres||[]).forEach(function(g){if(DB.settings.genres.indexOf(g)===-1)DB.settings.genres.push(g);});
+        (p.settings.formats||[]).forEach(function(f){if(DB.settings.formats.indexOf(f)===-1)DB.settings.formats.push(f);});
+        (p.settings.statuses||[]).forEach(function(s){if(DB.settings.statuses.indexOf(s)===-1)DB.settings.statuses.push(s);});
+      }
+      save();renderDash();toast('Imported! Total: '+DB.books.length+' books');
+    }catch(err){alert('Invalid JSON file: '+err.message);}
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Delete ALL data? This CANNOT be undone!'))return;
+  if(!confirm('Absolutely sure? Everything will be gone.'))return;
+  DB.books=[];DB.wishlist=[];DB.tbr=[];
+  save();renderDash();toast('All data cleared.');
+}
+
+document.querySelectorAll('.mo').forEach(function(m){
+  m.addEventListener('click',function(e){if(e.target===m)closeMo(m.id);});
+});
+
+// INIT
+load();
+applyTheme(DB.settings.theme||'library',true);
+popSelects();
+renderDash();
+</script>
+</body>
+</html>
