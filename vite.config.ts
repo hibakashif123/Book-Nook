@@ -66,7 +66,7 @@ function singleFileBundlePlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/Book-Nook/',
     plugins: [
       react(),
       tailwindcss(),
